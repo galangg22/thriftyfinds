@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - ThriftyFinds</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #6366f1;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --transition-base: 300ms ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            color: var(--dark); 
+            line-height: 1.6; 
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .navbar-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 0;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .brand-text {
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.75rem;
+        }
+
+        .nav-link { 
+            color: var(--dark); 
+            font-weight: 600; 
+            padding: 0.75rem 1.25rem; 
+            border-radius: var(--radius-md); 
+            transition: all var(--transition-base);
+        }
+
+        .nav-link:hover, .nav-link.active { 
+            color: var(--primary); 
+            background: rgba(16, 185, 129, 0.1); 
+        }
+
+        .icon-btn {
+            width: 44px; height: 44px; border-radius: var(--radius-md);
+            background: var(--light); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--dark); transition: all var(--transition-base); text-decoration: none;
+        }
+
+        .icon-btn:hover { 
+            background: rgba(16, 185, 129, 0.1); 
+            border-color: var(--primary); 
+            color: var(--primary); 
+        }
+
+        .notification-badge {
+            position: absolute; top: -5px; right: -5px; 
+            background: var(--danger); color: white; 
+            border-radius: 50%; min-width: 18px; height: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; font-weight: bold;
+        }
+
+        /* Product Detail Styles */
+        .product-detail-section {
+            padding: 80px 0 60px;
+        }
+
+        .image-gallery {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .main-image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .favorite-btn-large {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-md);
+        }
+
+        .favorite-btn-large:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .favorite-btn-large i {
+            font-size: 1.5rem;
+            color: var(--danger);
+        }
+
+        .thumbnail-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .thumbnail {
+            aspect-ratio: 1;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-badges {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge-custom {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .badge-condition {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success);
+        }
+
+        .badge-location {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--secondary);
+        }
+
+        .badge-views {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .product-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .meta-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .meta-content strong {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .meta-content span {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quantity-label {
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: var(--light);
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            border: none;
+            text-align: center;
+            font-weight: 600;
+            background: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary-custom {
+            flex: 2;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary-custom {
+            flex: 1;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .seller-info {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .seller-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .seller-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .seller-details h4 {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .seller-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--warning);
+        }
+
+        .seller-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+        }
+
+        .seller-stat {
+            text-align: center;
+        }
+
+        .seller-stat-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .seller-stat-label {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .description-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .description-text {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list i {
+            color: var(--success);
+            font-size: 1.25rem;
+        }
+
+        .similar-products {
+            padding: 60px 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--light);
+        }
+
+        .product-card-content {
+            padding: 1.25rem;
+        }
+
+        .product-card-title {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-card-price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .product-title { font-size: 1.5rem; }
+            .product-price { font-size: 2rem; }
+            .product-meta { grid-template-columns: 1fr; }
+            .action-buttons { flex-direction: column; }
+            .btn-primary-custom, .btn-secondary-custom { flex: 1; }
+            .seller-stats { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-glass sticky-top">
+        <div class="container-fluid px-3 px-md-4">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-text">ThriftyFinds</span>
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#categories">Kategori</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sell.html">Jual</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center gap-2">
+                    <a href="favorites.html" class="icon-btn position-relative" title="Favorit">
+                        <i class="bi bi-heart"></i>
+                        <span class="notification-badge" id="favCount" style="display: none;">0</span>
+                    </a>
+                    <a href="cart.html" class="icon-btn position-relative" title="Keranjang">
+                        <i class="bi bi-bag"></i>
+                        <span class="notification-badge" id="cartCount" style="display: none;">0</span>
+                    </a>
+                    
+                    <div class="dropdown">
+                        <a href="#" class="icon-btn rounded-circle" data-bs-toggle="dropdown" title="Akun">
+                            <img src="https://i.pravatar.cc/40?img=1" alt="User" class="w-100 h-100 rounded-circle" style="object-fit: cover;">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>Profil</a></li>
+                            <li><a class="dropdown-item" href="favorites.html"><i class="bi bi-heart me-2"></i>Favorit</a></li>
+                            <li><a class="dropdown-item" href="cart.html"><i class="bi bi-bag me-2"></i>Keranjang</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="index.html" onclick="handleLogout(event)"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="index.html" id="categoryBreadcrumb">Produk</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" id="titleBreadcrumb">Detail</li>
+                </ol>
+            </nav>
+
+            <div class="row">
+                <!-- Left Column - Images -->
+                <div class="col-lg-6">
+                    <div class="image-gallery">
+                        <div class="main-image-container">
+                            <img src="" alt="Product" class="main-image" id="mainImage">
+                            <button class="favorite-btn-large" onclick="toggleFavorite()" title="Tambah ke Favorit">
+                                <i class="bi bi-heart" id="favoriteIcon"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="thumbnail-gallery" id="thumbnailGallery">
+                            <!-- Thumbnails will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Product Info -->
+                <div class="col-lg-6">
+                    <div class="product-info">
+                        <h1 class="product-title" id="productTitle">Loading...</h1>
+                        <div class="product-price" id="productPrice">Rp 0</div>
+                        
+                        <div class="product-badges">
+                            <span class="badge-custom badge-condition" id="conditionBadge">
+                                <i class="bi bi-star-fill me-1"></i>Kondisi
+                            </span>
+                            <span class="badge-custom badge-location" id="locationBadge">
+                                <i class="bi bi-geo-alt-fill me-1"></i>Lokasi
+                            </span>
+                            <span class="badge-custom badge-views" id="viewsBadge">
+                                <i class="bi bi-eye-fill me-1"></i>0 views
+                            </span>
+                        </div>
+
+                        <div class="product-meta">
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="bi bi-tag"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <strong>Kategori</strong>
+                                    <span id="categoryMeta">-</span>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="bi bi-calendar"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <strong>Diposting</strong>
+                                    <span id="dateMeta">-</span>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="bi bi-box-seam"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <strong>Kondisi</strong>
+                                    <span id="conditionMeta">-</span>
+                                </div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-icon">
+                                    <i class="bi bi-truck"></i>
+                                </div>
+                                <div class="meta-content">
+                                    <strong>Pengiriman</strong>
+                                    <span id="shippingMeta">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quantity-selector">
+                            <span class="quantity-label">Jumlah:</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="decreaseQuantity()">
+                                    <i class="bi bi-dash"></i>
+                                </button>
+                                <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="10" readonly>
+                                <button class="quantity-btn" onclick="increaseQuantity()">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-primary-custom" onclick="addToCart()">
+                                <i class="bi bi-bag-plus-fill"></i>
+                                Tambah ke Keranjang
+                            </button>
+                            <button class="btn-secondary-custom" onclick="buyNow()">
+                                <i class="bi bi-lightning-fill"></i>
+                                Beli Sekarang
+                            </button>
+                        </div>
+
+                        <div class="alert alert-success">
+                            <i class="bi bi-shield-check me-2"></i>
+                            <strong>Pembeli Dilindungi</strong> - Garansi uang kembali 100%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description & Seller Info -->
+            <div class="row mt-4">
+                <div class="col-lg-8">
+                    <div class="description-section">
+                        <h3 class="section-title">
+                            <i class="bi bi-file-text text-primary"></i>
+                            Deskripsi Produk
+                        </h3>
+                        <p class="description-text" id="productDescription">Loading...</p>
+                        
+                        <h4 class="mt-4 mb-3 fw-bold">Yang Termasuk:</h4>
+                        <ul class="features-list" id="featuresList">
+                            <!-- Features will be rendered here -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="seller-info">
+                        <div class="seller-header">
+                            <img src="https://i.pravatar.cc/60?img=1" alt="Seller" class="seller-avatar" id="sellerAvatar">
+                            <div class="seller-details">
+                                <h4 id="sellerName">Seller Name</h4>
+                                <div class="seller-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <span id="sellerRating">4.8</span>
+                                    <span class="text-muted">(<span id="reviewCount">12</span> ulasan)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="seller-stats">
+                            <div class="seller-stat">
+                                <span class="seller-stat-number" id="sellerListings">0</span>
+                                <span class="seller-stat-label">Produk</span>
+                            </div>
+                            <div class="seller-stat">
+                                <span class="seller-stat-number" id="sellerSales">0</span>
+                                <span class="seller-stat-label">Terjual</span>
+                            </div>
+                            <div class="seller-stat">
+                                <span class="seller-stat-number" id="sellerResponse">2h</span>
+                                <span class="seller-stat-label">Respon</span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary" onclick="contactSeller()">
+                                <i class="bi bi-chat-dots me-2"></i>Hubungi Penjual
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="viewSellerProfile()">
+                                <i class="bi bi-person me-2"></i>Lihat Profil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Similar Products -->
+            <div class="similar-products">
+                <h3 class="section-title text-center mb-4">
+                    <i class="bi bi-grid text-primary"></i>
+                    Produk Serupa
+                </h3>
+                <div class="products-grid" id="similarProducts">
+                    <!-- Similar products will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        let currentProduct = null;
+        let currentQuantity = 1;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Product detail page loaded');
+            ThriftyFinds.init();
+            loadProduct();
+            updateNavbarBadges();
+        });
+
+        function loadProduct() {
+            // Get product ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            
+            console.log('Loading product ID:', productId);
+            
+            if (!productId) {
+                console.error('No product ID found');
+                alert('Produk tidak ditemukan');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Get product from localStorage
+            const products = ThriftyFinds.getAllProducts();
+            currentProduct = products.find(p => p.id === productId);
+            
+            console.log('Current product:', currentProduct);
+            
+            if (!currentProduct) {
+                console.error('Product not found');
+                alert('Produk tidak ditemukan');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Update view count
+            currentProduct.views = (currentProduct.views || 0) + 1;
+            const productIndex = products.findIndex(p => p.id === productId);
+            products[productIndex] = currentProduct;
+            localStorage.setItem('thriftyfinds_products', JSON.stringify(products));
+
+            displayProduct();
+            loadSimilarProducts();
+        }
+
+        function displayProduct() {
+            console.log('Displaying product...');
+            
+            // Update page title
+            document.title = `${currentProduct.name} - ThriftyFinds`;
+            
+            // Update breadcrumb
+            document.getElementById('categoryBreadcrumb').textContent = getCategoryName(currentProduct.category);
+            document.getElementById('titleBreadcrumb').textContent = currentProduct.name;
+            
+            // Main image
+            const mainImage = currentProduct.images && currentProduct.images.length > 0 
+                ? currentProduct.images[0] 
+                : `https://picsum.photos/seed/${currentProduct.id}/800/800`;
+            document.getElementById('mainImage').src = mainImage;
+            
+            // Thumbnails
+            const images = currentProduct.images && currentProduct.images.length > 0
+                ? currentProduct.images
+                : [mainImage];
+            
+            const thumbnailContainer = document.getElementById('thumbnailGallery');
+            thumbnailContainer.innerHTML = images.map((img, index) => `
+                <div class="thumbnail ${index === 0 ? 'active' : ''}" onclick="changeImage('${img}', ${index})">
+                    <img src="${img}" alt="Thumbnail ${index + 1}">
+                </div>
+            `).join('');
+            
+            // Product info
+            document.getElementById('productTitle').textContent = currentProduct.name;
+            document.getElementById('productPrice').textContent = formatRupiah(currentProduct.price);
+            
+            // Badges
+            const condition = currentProduct.condition || 'good';
+            document.getElementById('conditionBadge').innerHTML = `<i class="bi bi-star-fill me-1"></i>${getConditionText(condition)}`;
+            document.getElementById('locationBadge').innerHTML = `<i class="bi bi-geo-alt-fill me-1"></i>${currentProduct.location}`;
+            document.getElementById('viewsBadge').innerHTML = `<i class="bi bi-eye-fill me-1"></i>${currentProduct.views || 0} views`;
+            
+            // Meta
+            document.getElementById('categoryMeta').textContent = getCategoryName(currentProduct.category);
+            document.getElementById('dateMeta').textContent = timeAgo(currentProduct.date);
+            document.getElementById('conditionMeta').textContent = getConditionText(condition);
+            document.getElementById('shippingMeta').textContent = currentProduct.shipping === 'both' ? 'Tersedia' : currentProduct.shipping === 'shipping' ? 'Kirim' : 'Pickup';
+            
+            // Description
+            document.getElementById('productDescription').textContent = currentProduct.description || 'Deskripsi produk akan segera tersedia.';
+            
+            // Features
+            const features = [
+                'Kondisi sesuai deskripsi',
+                'Foto asli produk',
+                'Harga sudah final',
+                'Bisa nego tipis',
+                'COD tersedia'
+            ];
+            
+            if (currentProduct.includes) {
+                if (currentProduct.includes.box) features.unshift('✓ Kotak asli');
+                if (currentProduct.includes.accessories) features.unshift('✓ Aksesoris lengkap');
+                if (currentProduct.includes.warranty) features.unshift('✓ Garansi/nota');
+            }
+            
+            document.getElementById('featuresList').innerHTML = features.map(f => 
+                `<li><i class="bi bi-check-circle-fill"></i>${f}</li>`
+            ).join('');
+            
+            // Seller info
+            document.getElementById('sellerName').textContent = currentProduct.sellerName || 'Seller';
+            document.getElementById('sellerRating').textContent = (currentProduct.rating || 4.8).toFixed(1);
+            document.getElementById('reviewCount').textContent = currentProduct.reviews || 12;
+            
+            const allProducts = ThriftyFinds.getAllProducts();
+            const sellerProducts = allProducts.filter(p => p.sellerName === currentProduct.sellerName);
+            document.getElementById('sellerListings').textContent = sellerProducts.length;
+            document.getElementById('sellerSales').textContent = currentProduct.sales || 0;
+            
+            // Check if favorited
+            updateFavoriteButton();
+        }
+
+        function changeImage(src, index) {
+            document.getElementById('mainImage').src = src;
+            
+            document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+        }
+
+        function updateFavoriteButton() {
+            const favorites = ThriftyFinds.getFavorites();
+            const isFavorited = favorites.some(f => f.id === currentProduct.id);
+            
+            const icon = document.getElementById('favoriteIcon');
+            if (isFavorited) {
+                icon.classList.remove('bi-heart');
+                icon.classList.add('bi-heart-fill');
+            } else {
+                icon.classList.remove('bi-heart-fill');
+                icon.classList.add('bi-heart');
+            }
+        }
+
+        function toggleFavorite() {
+            const favorites = ThriftyFinds.getFavorites();
+            const index = favorites.findIndex(f => f.id === currentProduct.id);
+            
+            if (index > -1) {
+                favorites.splice(index, 1);
+                ThriftyFinds.showToast('Dihapus dari favorit', 'warning');
+            } else {
+                favorites.push({
+                    ...currentProduct,
+                    favoritedAt: Date.now()
+                });
+                ThriftyFinds.showToast('Ditambahkan ke favorit! ❤️', 'success');
+            }
+            
+            localStorage.setItem('thriftyfinds_favorites', JSON.stringify(favorites));
+            updateFavoriteButton();
+            updateNavbarBadges();
+        }
+
+        function increaseQuantity() {
+            const input = document.getElementById('quantity');
+            const max = parseInt(input.max);
+            if (currentQuantity < max) {
+                currentQuantity++;
+                input.value = currentQuantity;
+            }
+        }
+
+        function decreaseQuantity() {
+            const input = document.getElementById('quantity');
+            const min = parseInt(input.min);
+            if (currentQuantity > min) {
+                currentQuantity--;
+                input.value = currentQuantity;
+            }
+        }
+
+        function addToCart() {
+            const cart = ThriftyFinds.getCart();
+            const existingItem = cart.find(item => item.id === currentProduct.id);
+            
+            if (existingItem) {
+                existingItem.quantity += currentQuantity;
+            } else {
+                cart.push({
+                    id: currentProduct.id,
+                    name: currentProduct.name,
+                    price: currentProduct.price,
+                    image: currentProduct.images ? currentProduct.images[0] : `https://picsum.photos/seed/${currentProduct.id}/200/200`,
+                    quantity: currentQuantity,
+                    addedAt: Date.now()
+                });
+            }
+            
+            localStorage.setItem('thriftyfinds_cart', JSON.stringify(cart));
+            ThriftyFinds.showToast(`${currentQuantity} item ditambahkan ke keranjang! 🛒`, 'success');
+            updateNavbarBadges();
+            
+            // Reset quantity
+            currentQuantity = 1;
+            document.getElementById('quantity').value = 1;
+        }
+
+        function buyNow() {
+            addToCart();
+            setTimeout(() => {
+                window.location.href = 'cart.html';
+            }, 500);
+        }
+
+        function contactSeller() {
+            ThriftyFinds.showToast('Fitur chat akan segera tersedia', 'info');
+        }
+
+        function viewSellerProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        function loadSimilarProducts() {
+            const allProducts = ThriftyFinds.getAllProducts();
+            const similar = allProducts
+                .filter(p => p.id !== currentProduct.id && p.category === currentProduct.category)
+                .slice(0, 4);
+            
+            const container = document.getElementById('similarProducts');
+            
+            if (similar.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted"><p>Tidak ada produk serupa</p></div>';
+                return;
+            }
+            
+            container.innerHTML = similar.map(product => `
+                <div class="product-card" onclick="window.location.href='product-detail.html?id=${product.id}'">
+                    <img src="${product.images ? product.images[0] : `https://picsum.photos/seed/${product.id}/400/300`}" alt="${product.name}" class="product-card-image">
+                    <div class="product-card-content">
+                        <h4 class="product-card-title">${product.name}</h4>
+                        <div class="product-card-price">${formatRupiah(product.price)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                'electronics': 'Elektronik',
+                'fashion': 'Fashion',
+                'furniture': 'Perabot',
+                'sports': 'Olahraga',
+                'books': 'Buku',
+                'toys': 'Mainan',
+                'other': 'Lainnya'
+            };
+            return names[category] || category;
+        }
+
+        function getConditionText(condition) {
+            const texts = {
+                'new': 'Baru',
+                'excellent': 'Sangat Baik',
+                'good': 'Baik',
+                'fair': 'Cukup'
+            };
+            return texts[condition] || condition;
+        }
+
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', { 
+                style: 'currency', 
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function timeAgo(timestamp) {
+            const now = Date.now();
+            const diff = now - timestamp;
+            const seconds = Math.floor(diff / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+
+            if (days > 0) return `${days} hari lalu`;
+            if (hours > 0) return `${hours} jam lalu`;
+            if (minutes > 0) return `${minutes} menit lalu`;
+            return 'Baru saja';
+        }
+
+        function updateNavbarBadges() {
+            const favCount = ThriftyFinds.getFavorites().length;
+            const cartCount = ThriftyFinds.getCart().reduce((sum, item) => sum + item.quantity, 0);
+            
+            const favBadge = document.getElementById('favCount');
+            const cartBadge = document.getElementById('cartCount');
+            
+            if (favBadge) {
+                favBadge.textContent = favCount;
+                favBadge.style.display = favCount > 0 ? 'flex' : 'none';
+            }
+            
+            if (cartBadge) {
+                cartBadge.textContent = cartCount;
+                cartBadge.style.display = cartCount > 0 ? 'flex' : 'none';
+            }
+        }
+
+        function handleLogout(event) {
+            event.preventDefault();
+            if (confirm('Yakin ingin keluar?')) {
+                localStorage.removeItem('thriftyfinds_user');
+                ThriftyFinds.showToast('Berhasil keluar', 'success');
+                setTimeout(() => window.location.href = 'index.html', 1000);
+            }
+        }
+
+        // Expose global functions
+        window.changeImage = changeImage;
+        window.toggleFavorite = toggleFavorite;
+        window.increaseQuantity = increaseQuantity;
+        window.decreaseQuantity = decreaseQuantity;
+        window.addToCart = addToCart;
+        window.buyNow = buyNow;
+        window.contactSeller = contactSeller;
+        window.viewSellerProfile = viewSellerProfile;
+        window.handleLogout = handleLogout;
+
+        console.log('Product detail script initialized');
+    </script>
+</body>
+</html>

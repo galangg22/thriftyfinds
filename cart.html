@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - ThriftyFinds</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #6366f1;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --transition-base: 300ms ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            color: var(--dark); 
+            line-height: 1.6; 
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .navbar-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 0;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .brand-text {
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.75rem;
+        }
+
+        .nav-link { 
+            color: var(--dark); 
+            font-weight: 600; 
+            padding: 0.75rem 1.25rem; 
+            border-radius: var(--radius-md); 
+            transition: all var(--transition-base);
+        }
+
+        .nav-link:hover, .nav-link.active { 
+            color: var(--primary); 
+            background: rgba(16, 185, 129, 0.1); 
+        }
+
+        .icon-btn {
+            width: 44px; height: 44px; border-radius: var(--radius-md);
+            background: var(--light); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--dark); transition: all var(--transition-base); text-decoration: none;
+        }
+
+        .icon-btn:hover { 
+            background: rgba(16, 185, 129, 0.1); 
+            border-color: var(--primary); 
+            color: var(--primary); 
+        }
+
+        .notification-badge {
+            position: absolute; top: -5px; right: -5px; 
+            background: var(--danger); color: white; 
+            border-radius: 50%; min-width: 18px; height: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; font-weight: bold;
+        }
+
+        /* Cart Styles */
+        .cart-section {
+            padding: 80px 0 60px;
+        }
+
+        .cart-header {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .cart-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-count {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .cart-actions-top {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .select-all-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .cart-items {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+            transition: all var(--transition-base);
+        }
+
+        .cart-item:hover {
+            background: var(--light);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-checkbox {
+            flex-shrink: 0;
+        }
+
+        .item-image-container {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .item-image-container:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: color var(--transition-base);
+        }
+
+        .item-title:hover {
+            color: var(--primary);
+        }
+
+        .item-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--gray);
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .item-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .item-price-original {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-size: 1rem;
+            margin-left: 0.5rem;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--light);
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quantity-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .quantity-input {
+            width: 50px;
+            height: 36px;
+            border: none;
+            text-align: center;
+            font-weight: 600;
+            background: white;
+        }
+
+        .btn-remove {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .btn-remove:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .cart-summary {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .summary-row:last-of-type {
+            border-bottom: 2px solid var(--border);
+        }
+
+        .summary-label {
+            color: var(--gray);
+        }
+
+        .summary-value {
+            font-weight: 600;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .total-value {
+            color: var(--primary);
+        }
+
+        .promo-section {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: var(--radius-md);
+        }
+
+        .promo-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .promo-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .promo-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .btn-apply-promo {
+            padding: 0.75rem 1.5rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .btn-apply-promo:hover {
+            background: #4f46e5;
+        }
+
+        .promo-applied {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid var(--success);
+            border-radius: var(--radius-md);
+            color: var(--success);
+            font-weight: 600;
+            display: none;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            margin-top: 1.5rem;
+        }
+
+        .btn-checkout:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-checkout:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-continue-shopping {
+            width: 100%;
+            padding: 1rem;
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            margin-top: 1rem;
+        }
+
+        .btn-continue-shopping:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: var(--radius-lg);
+        }
+
+        .empty-cart i {
+            font-size: 5rem;
+            color: var(--gray);
+            opacity: 0.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-cart h3 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .empty-cart p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .savings-badge {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .bulk-actions {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .bulk-actions button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .btn-delete-selected {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .btn-delete-selected:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-save-later {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--secondary);
+        }
+
+        .btn-save-later:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .item-image-container {
+                width: 100%;
+                height: 200px;
+            }
+            
+            .item-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .cart-summary {
+                position: static;
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-glass sticky-top">
+        <div class="container-fluid px-3 px-md-4">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-text">ThriftyFinds</span>
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#categories">Kategori</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sell.html">Jual</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center gap-2">
+                    <a href="favorites.html" class="icon-btn position-relative" title="Favorit">
+                        <i class="bi bi-heart"></i>
+                        <span class="notification-badge" id="favCount" style="display: none;">0</span>
+                    </a>
+                    <a href="cart.html" class="icon-btn position-relative active" title="Keranjang">
+                        <i class="bi bi-bag"></i>
+                        <span class="notification-badge" id="cartCount" style="display: none;">0</span>
+                    </a>
+                    
+                    <div class="dropdown">
+                        <a href="#" class="icon-btn rounded-circle" data-bs-toggle="dropdown" title="Akun">
+                            <img src="https://i.pravatar.cc/40?img=1" alt="User" class="w-100 h-100 rounded-circle" style="object-fit: cover;">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>Profil</a></li>
+                            <li><a class="dropdown-item" href="favorites.html"><i class="bi bi-heart me-2"></i>Favorit</a></li>
+                            <li><a class="dropdown-item active" href="cart.html"><i class="bi bi-bag me-2"></i>Keranjang</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="index.html" onclick="handleLogout(event)"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-header">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h1 class="cart-title">Keranjang Belanja</h1>
+                        <p class="cart-count" id="cartItemCount">0 item</p>
+                    </div>
+                    <div class="cart-actions-top">
+                        <div class="select-all-container">
+                            <input type="checkbox" class="checkbox-custom" id="selectAll" onchange="toggleSelectAll()">
+                            <label for="selectAll" class="fw-bold mb-0">Pilih Semua</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bulk Actions -->
+            <div class="bulk-actions" id="bulkActions" style="display: none;">
+                <span class="fw-bold"><span id="selectedCount">0</span> item dipilih</span>
+                <button class="btn-delete-selected" onclick="deleteSelected()">
+                    <i class="bi bi-trash me-1"></i>Hapus Terpilih
+                </button>
+                <button class="btn-save-later" onclick="saveForLater()">
+                    <i class="bi bi-bookmark me-1"></i>Simpan untuk Nanti
+                </button>
+            </div>
+
+            <div class="row">
+                <!-- Cart Items -->
+                <div class="col-lg-8">
+                    <div class="cart-items" id="cartItemsContainer">
+                        <!-- Cart items will be rendered here -->
+                    </div>
+
+                    <div class="empty-cart" id="emptyCart" style="display: none;">
+                        <i class="bi bi-cart-x"></i>
+                        <h3>Keranjang Kosong</h3>
+                        <p>Belum ada produk di keranjang Anda. Yuk, mulai belanja!</p>
+                        <a href="index.html" class="btn btn-primary btn-lg">
+                            <i class="bi bi-arrow-left me-2"></i>Mulai Belanja
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="col-lg-4">
+                    <div class="cart-summary">
+                        <h3 class="summary-title">Ringkasan Belanja</h3>
+                        
+                        <div class="summary-row">
+                            <span class="summary-label">Subtotal (<span id="summaryItemCount">0</span> item)</span>
+                            <span class="summary-value" id="subtotalAmount">Rp 0</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span class="summary-label">Ongkos Kirim</span>
+                            <span class="summary-value" id="shippingCost">Rp 0</span>
+                        </div>
+                        
+                        <div class="summary-row" id="discountRow" style="display: none;">
+                            <span class="summary-label">Diskon Promo</span>
+                            <span class="summary-value text-success" id="discountAmount">- Rp 0</span>
+                        </div>
+                        
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span class="total-value" id="totalAmount">Rp 0</span>
+                        </div>
+
+                        <div class="savings-badge" id="savingsBadge" style="display: none;">
+                            <i class="bi bi-piggy-bank"></i>
+                            Hemat <span id="savingsAmount">Rp 0</span>
+                        </div>
+
+                        <div class="promo-section">
+                            <label class="fw-bold mb-2 d-block">Kode Promo</label>
+                            <div class="promo-input-group">
+                                <input type="text" class="promo-input" id="promoInput" placeholder="KODE PROMO" maxlength="20">
+                                <button class="btn-apply-promo" onclick="applyPromo()">
+                                    <i class="bi bi-check-lg"></i>
+                                </button>
+                            </div>
+                            <div class="promo-applied" id="promoApplied">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Promo berhasil diterapkan!
+                            </div>
+                        </div>
+
+                        <button class="btn-checkout" id="checkoutBtn" onclick="proceedCheckout()" disabled>
+                            <i class="bi bi-lock-fill me-2"></i>Checkout Sekarang
+                        </button>
+
+                        <button class="btn-continue-shopping" onclick="window.location.href='index.html'">
+                            <i class="bi bi-arrow-left me-2"></i>Lanjut Belanja
+                        </button>
+
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                <i class="bi bi-shield-check me-1"></i>
+                                Transaksi 100% Aman
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        let cartItems = [];
+        let selectedItems = new Set();
+        let appliedPromo = null;
+
+        const PROMO_CODES = {
+            'WELCOME10': { type: 'percentage', value: 10, description: 'Diskon 10%' },
+            'FREESHIP': { type: 'shipping', value: 0, description: 'Gratis Ongkir' },
+            'HEMAT50K': { type: 'fixed', value: 50000, description: 'Diskon Rp 50.000' },
+            'SPECIAL20': { type: 'percentage', value: 20, description: 'Diskon 20%' }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Cart page loaded');
+            ThriftyFinds.init();
+            loadCart();
+            updateNavbarBadges();
+        });
+
+        function loadCart() {
+            console.log('Loading cart...');
+            cartItems = ThriftyFinds.getCart();
+            console.log('Cart items:', cartItems);
+            
+            if (cartItems.length === 0) {
+                showEmptyCart();
+            } else {
+                renderCart();
+                updateSummary();
+            }
+        }
+
+        function showEmptyCart() {
+            document.getElementById('cartItemsContainer').style.display = 'none';
+            document.getElementById('emptyCart').style.display = 'block';
+            document.getElementById('cartItemCount').textContent = '0 item';
+            document.getElementById('checkoutBtn').disabled = true;
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            container.style.display = 'block';
+            document.getElementById('emptyCart').style.display = 'none';
+            
+            document.getElementById('cartItemCount').textContent = `${cartItems.length} item${cartItems.length > 1 ? 's' : ''}`;
+            
+            container.innerHTML = cartItems.map((item, index) => `
+                <div class="cart-item" data-id="${item.id}">
+                    <div class="item-checkbox">
+                        <input type="checkbox" class="checkbox-custom item-select" data-index="${index}" 
+                               onchange="updateSelection(${index})" ${selectedItems.has(index) ? 'checked' : ''}>
+                    </div>
+                    
+                    <div class="item-image-container" onclick="window.location.href='product-detail.html?id=${item.id}'">
+                        <img src="${item.image}" alt="${item.name}" class="item-image">
+                    </div>
+                    
+                    <div class="item-details">
+                        <h3 class="item-title" onclick="window.location.href='product-detail.html?id=${item.id}'">${item.name}</h3>
+                        <div class="item-meta">
+                            <span><i class="bi bi-shop me-1"></i>Official Store</span>
+                            <span><i class="bi bi-patch-check-fill text-success me-1"></i>Terverifikasi</span>
+                        </div>
+                        <div class="item-price">
+                            ${formatRupiah(item.price)}
+                            ${item.originalPrice ? `<span class="item-price-original">${formatRupiah(item.originalPrice)}</span>` : ''}
+                        </div>
+                    </div>
+                    
+                    <div class="item-actions">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, -1)" ${item.quantity <= 1 ? 'disabled' : ''}>
+                                <i class="bi bi-dash"></i>
+                            </button>
+                            <input type="number" class="quantity-input" value="${item.quantity}" min="1" max="10" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(${index}, 1)" ${item.quantity >= 10 ? 'disabled' : ''}>
+                                <i class="bi bi-plus"></i>
+                            </button>
+                        </div>
+                        
+                        <button class="btn-remove" onclick="removeItem(${index})">
+                            <i class="bi bi-trash me-1"></i>Hapus
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateQuantity(index, delta) {
+            if (index < 0 || index >= cartItems.length) return;
+            
+            const newQuantity = cartItems[index].quantity + delta;
+            
+            if (newQuantity < 1 || newQuantity > 10) return;
+            
+            cartItems[index].quantity = newQuantity;
+            saveCart();
+            renderCart();
+            updateSummary();
+            
+            ThriftyFinds.showToast('Jumlah diperbarui', 'success');
+        }
+
+        function removeItem(index) {
+            if (!confirm('Hapus item ini dari keranjang?')) return;
+            
+            cartItems.splice(index, 1);
+            selectedItems.delete(index);
+            
+            // Update selected items indices
+            const newSelected = new Set();
+            selectedItems.forEach(i => {
+                if (i < index) newSelected.add(i);
+                else if (i > index) newSelected.add(i - 1);
+            });
+            selectedItems = newSelected;
+            
+            saveCart();
+            
+            if (cartItems.length === 0) {
+                showEmptyCart();
+            } else {
+                renderCart();
+                updateSummary();
+            }
+            
+            updateNavbarBadges();
+            ThriftyFinds.showToast('Item dihapus dari keranjang', 'success');
+        }
+
+        function updateSelection(index) {
+            if (selectedItems.has(index)) {
+                selectedItems.delete(index);
+            } else {
+                selectedItems.add(index);
+            }
+            
+            updateBulkActions();
+            updateSummary();
+            
+            // Update select all checkbox
+            const allCheckbox = document.getElementById('selectAll');
+            allCheckbox.checked = selectedItems.size === cartItems.length;
+        }
+
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('selectAll').checked;
+            
+            if (selectAll) {
+                selectedItems = new Set(cartItems.map((_, i) => i));
+            } else {
+                selectedItems.clear();
+            }
+            
+            renderCart();
+            updateBulkActions();
+            updateSummary();
+        }
+
+        function updateBulkActions() {
+            const bulkActions = document.getElementById('bulkActions');
+            const selectedCount = selectedItems.size;
+            
+            if (selectedCount > 0) {
+                bulkActions.style.display = 'flex';
+                document.getElementById('selectedCount').textContent = selectedCount;
+            } else {
+                bulkActions.style.display = 'none';
+            }
+        }
+
+        function deleteSelected() {
+            if (selectedItems.size === 0) return;
+            
+            if (!confirm(`Hapus ${selectedItems.size} item terpilih?`)) return;
+            
+            // Sort indices in descending order to avoid index shifting
+            const indices = Array.from(selectedItems).sort((a, b) => b - a);
+            indices.forEach(i => cartItems.splice(i, 1));
+            
+            selectedItems.clear();
+            saveCart();
+            
+            if (cartItems.length === 0) {
+                showEmptyCart();
+            } else {
+                renderCart();
+                updateSummary();
+            }
+            
+            updateNavbarBadges();
+            ThriftyFinds.showToast('Item terpilih dihapus', 'success');
+        }
+
+        function saveForLater() {
+            if (selectedItems.size === 0) return;
+            
+            ThriftyFinds.showToast('Fitur simpan untuk nanti akan segera tersedia', 'info');
+        }
+
+        function updateSummary() {
+            let subtotal = 0;
+            let itemCount = 0;
+            
+            // Calculate only selected items
+            selectedItems.forEach(index => {
+                if (cartItems[index]) {
+                    subtotal += cartItems[index].price * cartItems[index].quantity;
+                    itemCount += cartItems[index].quantity;
+                }
+            });
+            
+            // Shipping cost (free shipping for orders > 100k)
+            const shippingCost = subtotal > 100000 ? 0 : 15000;
+            
+            // Apply promo
+            let discount = 0;
+            let finalShipping = shippingCost;
+            
+            if (appliedPromo) {
+                const promo = PROMO_CODES[appliedPromo];
+                if (promo.type === 'percentage') {
+                    discount = subtotal * (promo.value / 100);
+                } else if (promo.type === 'fixed') {
+                    discount = promo.value;
+                } else if (promo.type === 'shipping') {
+                    finalShipping = 0;
+                    discount = shippingCost;
+                }
+            }
+            
+            const total = subtotal + finalShipping - discount;
+            
+            // Update UI
+            document.getElementById('summaryItemCount').textContent = itemCount;
+            document.getElementById('subtotalAmount').textContent = formatRupiah(subtotal);
+            document.getElementById('shippingCost').textContent = finalShipping === 0 ? 'GRATIS' : formatRupiah(finalShipping);
+            document.getElementById('totalAmount').textContent = formatRupiah(Math.max(0, total));
+            
+            // Show/hide discount row
+            if (discount > 0) {
+                document.getElementById('discountRow').style.display = 'flex';
+                document.getElementById('discountAmount').textContent = `- ${formatRupiah(discount)}`;
+                
+                document.getElementById('savingsBadge').style.display = 'flex';
+                document.getElementById('savingsAmount').textContent = formatRupiah(discount);
+            } else {
+                document.getElementById('discountRow').style.display = 'none';
+                document.getElementById('savingsBadge').style.display = 'none';
+            }
+            
+            // Enable/disable checkout
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            checkoutBtn.disabled = selectedItems.size === 0;
+        }
+
+        function applyPromo() {
+            const input = document.getElementById('promoInput');
+            const code = input.value.trim().toUpperCase();
+            
+            if (!code) {
+                ThriftyFinds.showToast('Masukkan kode promo', 'warning');
+                return;
+            }
+            
+            if (PROMO_CODES[code]) {
+                appliedPromo = code;
+                const promo = PROMO_CODES[code];
+                
+                document.getElementById('promoApplied').style.display = 'block';
+                document.getElementById('promoApplied').innerHTML = `
+                    <i class="bi bi-check-circle me-2"></i>
+                    ${promo.description} diterapkan!
+                `;
+                
+                updateSummary();
+                ThriftyFinds.showToast(`Promo ${code} berhasil! ${promo.description}`, 'success');
+                input.value = '';
+            } else {
+                ThriftyFinds.showToast('Kode promo tidak valid', 'error');
+                document.getElementById('promoApplied').style.display = 'none';
+                appliedPromo = null;
+            }
+        }
+
+        function proceedCheckout() {
+            if (selectedItems.size === 0) {
+                ThriftyFinds.showToast('Pilih item yang ingin dicheckout', 'warning');
+                return;
+            }
+            
+            // Get selected items
+            const selectedCartItems = Array.from(selectedItems)
+                .map(index => cartItems[index])
+                .filter(item => item !== undefined);
+            
+            // Calculate totals
+            const subtotal = selectedCartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shippingCost = subtotal > 100000 ? 0 : 15000;
+            
+            let discount = 0;
+            let finalShipping = shippingCost;
+            
+            if (appliedPromo) {
+                const promo = PROMO_CODES[appliedPromo];
+                if (promo.type === 'percentage') {
+                    discount = subtotal * (promo.value / 100);
+                } else if (promo.type === 'fixed') {
+                    discount = promo.value;
+                } else if (promo.type === 'shipping') {
+                    finalShipping = 0;
+                    discount = shippingCost;
+                }
+            }
+            
+            const total = subtotal + finalShipping - discount;
+            
+            // Store checkout data
+            const checkoutData = {
+                items: selectedCartItems,
+                subtotal: subtotal,
+                shipping: finalShipping,
+                discount: discount,
+                total: total,
+                promo: appliedPromo,
+                timestamp: Date.now()
+            };
+            
+            localStorage.setItem('checkout_data', JSON.stringify(checkoutData));
+            
+            // Show confirmation
+            const itemCount = selectedCartItems.reduce((sum, item) => sum + item.quantity, 0);
+            if (confirm(`Checkout ${itemCount} item dengan total ${formatRupiah(total)}?`)) {
+                ThriftyFinds.showToast('Memproses checkout...', 'success');
+                
+                // Remove selected items from cart
+                const indices = Array.from(selectedItems).sort((a, b) => b - a);
+                indices.forEach(i => cartItems.splice(i, 1));
+                
+                selectedItems.clear();
+                saveCart();
+                
+                setTimeout(() => {
+                    alert(`Checkout berhasil! Total: ${formatRupiah(total)}\n\nFitur pembayaran akan segera tersedia.`);
+                    
+                    if (cartItems.length === 0) {
+                        window.location.href = 'index.html';
+                    } else {
+                        loadCart();
+                        updateNavbarBadges();
+                    }
+                }, 500);
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('thriftyfinds_cart', JSON.stringify(cartItems));
+        }
+
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', { 
+                style: 'currency', 
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function updateNavbarBadges() {
+            const favCount = ThriftyFinds.getFavorites().length;
+            const cartCount = ThriftyFinds.getCart().reduce((sum, item) => sum + item.quantity, 0);
+            
+            const favBadge = document.getElementById('favCount');
+            const cartBadge = document.getElementById('cartCount');
+            
+            if (favBadge) {
+                favBadge.textContent = favCount;
+                favBadge.style.display = favCount > 0 ? 'flex' : 'none';
+            }
+            
+            if (cartBadge) {
+                cartBadge.textContent = cartCount;
+                cartBadge.style.display = cartCount > 0 ? 'flex' : 'none';
+            }
+        }
+
+        function handleLogout(event) {
+            event.preventDefault();
+            if (confirm('Yakin ingin keluar?')) {
+                localStorage.removeItem('thriftyfinds_user');
+                ThriftyFinds.showToast('Berhasil keluar', 'success');
+                setTimeout(() => window.location.href = 'index.html', 1000);
+            }
+        }
+
+        // Expose global functions
+        window.updateQuantity = updateQuantity;
+        window.removeItem = removeItem;
+        window.updateSelection = updateSelection;
+        window.toggleSelectAll = toggleSelectAll;
+        window.deleteSelected = deleteSelected;
+        window.saveForLater = saveForLater;
+        window.applyPromo = applyPromo;
+        window.proceedCheckout = proceedCheckout;
+        window.handleLogout = handleLogout;
+
+        console.log('Cart script initialized');
+    </script>
+</body>
+</html>

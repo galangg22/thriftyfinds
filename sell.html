@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jual Barang - ThriftyFinds</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #6366f1;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --transition-base: 300ms ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            color: var(--dark); 
+            line-height: 1.6; 
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .navbar-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 0;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .brand-text {
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.75rem;
+        }
+
+        .nav-link { 
+            color: var(--dark); 
+            font-weight: 600; 
+            padding: 0.75rem 1.25rem; 
+            border-radius: var(--radius-md); 
+            transition: all var(--transition-base);
+        }
+
+        .nav-link:hover, .nav-link.active { 
+            color: var(--primary); 
+            background: rgba(16, 185, 129, 0.1); 
+        }
+
+        .icon-btn {
+            width: 44px; height: 44px; border-radius: var(--radius-md);
+            background: var(--light); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--dark); transition: all var(--transition-base); text-decoration: none;
+        }
+
+        .icon-btn:hover { 
+            background: rgba(16, 185, 129, 0.1); 
+            border-color: var(--primary); 
+            color: var(--primary); 
+        }
+
+        .notification-badge {
+            position: absolute; top: -5px; right: -5px; 
+            background: var(--danger); color: white; 
+            border-radius: 50%; min-width: 18px; height: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; font-weight: bold;
+        }
+
+        .sell-hero {
+            padding: 80px 0 50px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(99, 102, 241, 0.04));
+        }
+
+        .sell-main {
+            padding: 40px 0 80px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .sell-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .form-section {
+            padding: 2.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .form-floating {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-floating > .form-control,
+        .form-floating > .form-select {
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            height: 3.5rem;
+            background: white;
+            transition: all var(--transition-base);
+        }
+
+        .form-floating > .form-control:focus,
+        .form-floating > .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.15);
+            outline: none;
+        }
+
+        .form-floating > label {
+            padding: 1rem;
+            color: var(--gray);
+        }
+
+        .form-control.is-invalid {
+            border-color: var(--danger);
+        }
+
+        .form-control.is-valid {
+            border-color: var(--success);
+        }
+
+        .invalid-feedback, .valid-feedback {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.875rem;
+        }
+
+        .condition-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .condition-badge {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 2px solid;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            user-select: none;
+        }
+
+        .condition-new { 
+            background: rgba(34, 197, 94, 0.1); 
+            border-color: var(--success); 
+            color: var(--success); 
+        }
+
+        .condition-excellent { 
+            background: rgba(16, 185, 129, 0.1); 
+            border-color: var(--primary); 
+            color: var(--primary); 
+        }
+
+        .condition-good { 
+            background: rgba(245, 158, 11, 0.1); 
+            border-color: #f59e0b; 
+            color: #f59e0b; 
+        }
+
+        .condition-fair { 
+            background: rgba(239, 68, 68, 0.1); 
+            border-color: var(--danger); 
+            color: var(--danger); 
+        }
+
+        .condition-badge.active { 
+            background: var(--primary) !important; 
+            border-color: var(--primary) !important;
+            color: white !important; 
+            transform: scale(1.05);
+        }
+
+        .description-area {
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            min-height: 120px;
+            padding: 1rem;
+            resize: vertical;
+            font-family: inherit;
+            transition: all var(--transition-base);
+        }
+
+        .description-area:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.15);
+            outline: none;
+        }
+
+        .char-counter {
+            text-align: right;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .char-counter.text-danger {
+            color: var(--danger) !important;
+        }
+
+        .char-counter.text-warning {
+            color: #f59e0b !important;
+        }
+
+        .char-counter.text-success {
+            color: var(--success) !important;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0 0;
+        }
+
+        .btn-publish {
+            background: linear-gradient(135deg, var(--success), #16a34a);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all var(--transition-base);
+            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-publish:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+            color: white;
+        }
+
+        .btn-publish:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary-sell {
+            background: white;
+            border: 2px solid var(--border);
+            color: var(--gray);
+            padding: 1rem 2rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: all var(--transition-base);
+        }
+
+        .btn-secondary-sell:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .preview-box {
+            background: var(--light);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .preview-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            background: white;
+            border-radius: var(--radius-md);
+            margin-bottom: 0.75rem;
+        }
+
+        .preview-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .preview-content {
+            flex-grow: 1;
+        }
+
+        .preview-label {
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-bottom: 0.25rem;
+        }
+
+        .preview-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .preview-status {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .text-ready { color: var(--success); }
+        .text-pending { color: var(--danger); }
+
+        @media (max-width: 768px) {
+            .sell-hero { padding: 60px 0 40px; text-align: center; }
+            .sell-main { padding: 20px 0 60px; }
+            .form-section { padding: 1.5rem; }
+            .section-title { font-size: 1.25rem; }
+            .condition-badges { flex-direction: column; }
+            .condition-badge { width: 100%; text-align: center; }
+            .form-actions { flex-direction: column-reverse; }
+            .btn-publish, .btn-secondary-sell { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-glass sticky-top">
+        <div class="container-fluid px-3 px-md-4">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-text">ThriftyFinds</span>
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#categories">Kategori</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="sell.html">Jual</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center gap-2">
+                    <a href="favorites.html" class="icon-btn position-relative" title="Favorit">
+                        <i class="bi bi-heart"></i>
+                        <span class="notification-badge" id="favCount">0</span>
+                    </a>
+                    <a href="cart.html" class="icon-btn position-relative" title="Keranjang">
+                        <i class="bi bi-bag"></i>
+                        <span class="notification-badge" id="cartCount">0</span>
+                    </a>
+                    
+                    <div class="dropdown">
+                        <a href="#" class="icon-btn rounded-circle" data-bs-toggle="dropdown" title="Akun">
+                            <img src="https://i.pravatar.cc/40?img=1" alt="User" class="w-100 h-100 rounded-circle" style="object-fit: cover;">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>Profil</a></li>
+                            <li><a class="dropdown-item" href="favorites.html"><i class="bi bi-heart me-2"></i>Favorit</a></li>
+                            <li><a class="dropdown-item" href="cart.html"><i class="bi bi-bag me-2"></i>Keranjang</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="handleLogout()"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sell Hero -->
+    <section class="sell-hero">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="display-5 fw-bold mb-3">Jual Barang Bekas Anda</h1>
+                <p class="lead text-muted mb-4">Ubah barang bekas menjadi uang tunai. Mudah, cepat, dan aman.</p>
+                <div class="d-inline-flex gap-4 text-start">
+                    <div class="d-flex align-items-center text-success">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <span>Pembayaran Aman</span>
+                    </div>
+                    <div class="d-flex align-items-center text-success">
+                        <i class="bi bi-shield-check me-2"></i>
+                        <span>Perlindungan Pembeli</span>
+                    </div>
+                    <div class="d-flex align-items-center text-success">
+                        <i class="bi bi-clock me-2"></i>
+                        <span>Proses Cepat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sell Form -->
+    <div class="container sell-main">
+        <div class="sell-card">
+            <form id="sellForm">
+                <!-- Basic Information -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-info-circle text-primary"></i>
+                        Informasi Barang
+                    </h3>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="itemTitle" placeholder="Judul" required maxlength="100">
+                                <label for="itemTitle">Judul Item *</label>
+                                <div class="invalid-feedback">Judul minimal 10 karakter</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <select class="form-select" id="itemCategory" required>
+                                    <option value="">Pilih...</option>
+                                    <option value="electronics">📱 Elektronik</option>
+                                    <option value="fashion">👕 Fashion</option>
+                                    <option value="furniture">🛋️ Perabot</option>
+                                    <option value="sports">⚽ Olahraga</option>
+                                    <option value="books">📚 Buku</option>
+                                    <option value="toys">🎮 Mainan</option>
+                                    <option value="other">📦 Lainnya</option>
+                                </select>
+                                <label for="itemCategory">Kategori *</label>
+                                <div class="invalid-feedback">Pilih kategori</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="itemBrand" placeholder="Merek">
+                                <label for="itemBrand">Merek (opsional)</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="itemLocation" placeholder="Lokasi" required>
+                                <label for="itemLocation">Lokasi *</label>
+                                <div class="invalid-feedback">Masukkan lokasi</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Kondisi Barang *</label>
+                            <div class="condition-badges">
+                                <div class="condition-badge condition-new active" data-condition="new" onclick="selectCondition('new', event)">
+                                    🆕 Baru
+                                </div>
+                                <div class="condition-badge condition-excellent" data-condition="excellent" onclick="selectCondition('excellent', event)">
+                                    ✨ Sangat Baik
+                                </div>
+                                <div class="condition-badge condition-good" data-condition="good" onclick="selectCondition('good', event)">
+                                    👍 Baik
+                                </div>
+                                <div class="condition-badge condition-fair" data-condition="fair" onclick="selectCondition('fair', event)">
+                                    🔧 Cukup
+                                </div>
+                            </div>
+                            <input type="hidden" id="itemCondition" value="new">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="itemPrice" placeholder="Harga" required>
+                                <label for="itemPrice">Harga (Rp) *</label>
+                                <div class="invalid-feedback">Harga minimal Rp 1.000</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-card-text text-primary"></i>
+                        Deskripsi
+                    </h3>
+                    
+                    <textarea class="form-control description-area" id="itemDescription" placeholder="Ceritakan kondisi barang, apa yang termasuk, dan alasan menjual..." maxlength="2000" required></textarea>
+                    
+                    <div class="char-counter text-muted">
+                        <span id="charCount">0</span> / 2000 karakter
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Yang Termasuk</label>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="includeBox">
+                                    <label class="form-check-label" for="includeBox">Kotak asli</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="includeAccessories">
+                                    <label class="form-check-label" for="includeAccessories">Aksesoris lengkap</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="includeWarranty">
+                                    <label class="form-check-label" for="includeWarranty">Garansi/nota</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Opsi Pengiriman</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="shipping" id="pickup" value="pickup" checked>
+                                <label class="form-check-label" for="pickup">Ambil di tempat</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="shipping" id="shipping" value="shipping">
+                                <label class="form-check-label" for="shipping">Pengiriman</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="shipping" id="both" value="both">
+                                <label class="form-check-label" for="both">Keduanya</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="bi bi-eye text-primary"></i>
+                        Preview Listing
+                    </h3>
+                    
+                    <div class="preview-box">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="preview-item">
+                                    <div class="preview-icon">
+                                        <i class="bi bi-tag"></i>
+                                    </div>
+                                    <div class="preview-content">
+                                        <div class="preview-label">Judul & Kategori</div>
+                                        <div class="preview-value" id="previewTitle">Belum diisi</div>
+                                    </div>
+                                    <div class="preview-status text-pending" id="titleStatus">✗</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="preview-item">
+                                    <div class="preview-icon">
+                                        <i class="bi bi-cash"></i>
+                                    </div>
+                                    <div class="preview-content">
+                                        <div class="preview-label">Harga</div>
+                                        <div class="preview-value text-primary" id="previewPrice">Rp 0</div>
+                                    </div>
+                                    <div class="preview-status text-pending" id="priceStatus">✗</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="preview-item">
+                                    <div class="preview-icon">
+                                        <i class="bi bi-file-text"></i>
+                                    </div>
+                                    <div class="preview-content">
+                                        <div class="preview-label">Deskripsi</div>
+                                        <div class="preview-value" id="previewDesc">0 karakter</div>
+                                    </div>
+                                    <div class="preview-status text-pending" id="descStatus">✗</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="preview-item">
+                                    <div class="preview-icon">
+                                        <i class="bi bi-star"></i>
+                                    </div>
+                                    <div class="preview-content">
+                                        <div class="preview-label">Kondisi & Lokasi</div>
+                                        <div class="preview-value" id="previewCondition">Baru</div>
+                                    </div>
+                                    <div class="preview-status text-ready" id="conditionStatus">✓</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3 mb-0">
+                        <div class="d-flex">
+                            <i class="bi bi-info-circle me-3 mt-1" style="font-size: 1.25rem; flex-shrink: 0;"></i>
+                            <div>
+                                <strong>Catatan:</strong>
+                                <ul class="mb-0 mt-2 small">
+                                    <li>Listing akan direview dalam 24 jam</li>
+                                    <li>Komisi 5% setelah terjual</li>
+                                    <li>Foto akan digenerate otomatis untuk demo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                        <label class="form-check-label" for="agreeTerms">
+                            Saya setuju dengan <a href="#" onclick="showTerms(event)">Syarat & Ketentuan</a>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary-sell" onclick="resetForm()">
+                        <i class="bi bi-arrow-clockwise me-2"></i>Reset Form
+                    </button>
+                    
+                    <button type="submit" class="btn btn-publish" id="publishBtn" disabled>
+                        <i class="bi bi-rocket-takeoff me-2"></i>Publikasikan Sekarang
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-body p-4 text-center">
+                    <div class="mb-4">
+                        <div class="rounded-circle bg-success d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="bi bi-check-lg text-white" style="font-size: 3rem;"></i>
+                        </div>
+                        <h3 class="fw-bold mb-2">Listing Berhasil Dibuat!</h3>
+                        <p class="text-muted mb-0">Item Anda sedang direview dan akan segera tayang</p>
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <div class="text-primary fw-bold fs-5">1</div>
+                                    <div class="small text-muted">Listing</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="text-success fw-bold fs-5" id="successPrice">Rp 0</div>
+                                    <div class="small text-muted">Harga</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="text-warning fw-bold fs-5">Review</div>
+                                    <div class="small text-muted">Status</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn btn-success btn-lg" onclick="viewMyListings()">
+                            <i class="bi bi-list-ul me-2"></i>Lihat Listing Saya
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" onclick="sellAnother()">
+                            <i class="bi bi-plus-circle me-2"></i>Jual Barang Lain
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-file-text me-2"></i>Syarat & Ketentuan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" style="max-height: 60vh; overflow-y: auto;">
+                    <h6>Tanggung Jawab Penjual:</h6>
+                    <ul>
+                        <li>Deskripsi dan informasi harus akurat</li>
+                        <li>Kirim barang dalam 2 hari kerja</li>
+                        <li>Balas pertanyaan dalam 24 jam</li>
+                        <li>Komisi 5% untuk penjualan sukses</li>
+                    </ul>
+                    
+                    <h6>Barang Terlarang:</h6>
+                    <ul>
+                        <li>Barang palsu atau ilegal</li>
+                        <li>Senjata atau barang berbahaya</li>
+                        <li>Obat-obatan terlarang</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Saya Mengerti</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            ThriftyFinds.init();
+            setupForm();
+            updateNavbarBadges();
+        });
+
+        function setupForm() {
+            const form = document.getElementById('sellForm');
+            
+            // Real-time validation
+            form.addEventListener('input', validateForm);
+            form.addEventListener('change', validateForm);
+            
+            // Price formatting
+            document.getElementById('itemPrice').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/[^\d]/g, '');
+                if (value) {
+                    value = parseInt(value).toLocaleString('id-ID');
+                }
+                e.target.value = value;
+                validateForm();
+            });
+
+            // Character counter
+            document.getElementById('itemDescription').addEventListener('input', function() {
+                const count = this.value.length;
+                const counter = document.getElementById('charCount');
+                counter.textContent = count;
+                
+                if (count < 30) {
+                    counter.className = 'text-danger';
+                } else if (count < 100) {
+                    counter.className = 'text-warning';
+                } else {
+                    counter.className = 'text-success';
+                }
+            });
+
+            // Form submission
+            form.addEventListener('submit', handleSubmit);
+        }
+
+        function selectCondition(condition, event) {
+            event.preventDefault();
+            document.querySelectorAll('.condition-badge').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('itemCondition').value = condition;
+            validateForm();
+        }
+
+        function validateForm() {
+            const title = document.getElementById('itemTitle').value.trim();
+            const category = document.getElementById('itemCategory').value;
+            const location = document.getElementById('itemLocation').value.trim();
+            const priceRaw = document.getElementById('itemPrice').value.replace(/[^\d]/g, '');
+            const price = parseInt(priceRaw) || 0;
+            const description = document.getElementById('itemDescription').value.trim();
+            const condition = document.getElementById('itemCondition').value;
+            const terms = document.getElementById('agreeTerms').checked;
+
+            // Validate title
+            const titleValid = title.length >= 10;
+            document.getElementById('itemTitle').classList.toggle('is-invalid', !titleValid && title.length > 0);
+            document.getElementById('itemTitle').classList.toggle('is-valid', titleValid);
+
+            // Validate category
+            document.getElementById('itemCategory').classList.toggle('is-invalid', !category);
+            document.getElementById('itemCategory').classList.toggle('is-valid', category);
+
+            // Validate location
+            const locationValid = location.length >= 3;
+            document.getElementById('itemLocation').classList.toggle('is-invalid', !locationValid && location.length > 0);
+            document.getElementById('itemLocation').classList.toggle('is-valid', locationValid);
+
+            // Validate price
+            const priceValid = price >= 1000;
+            document.getElementById('itemPrice').classList.toggle('is-invalid', !priceValid && priceRaw.length > 0);
+            document.getElementById('itemPrice').classList.toggle('is-valid', priceValid);
+
+            // Validate description
+            const descValid = description.length >= 30;
+
+            // Update preview
+            document.getElementById('previewTitle').textContent = title || 'Belum diisi';
+            document.getElementById('previewPrice').textContent = ThriftyFinds.formatRupiah(price);
+            document.getElementById('previewDesc').textContent = `${description.length} karakter`;
+            document.getElementById('previewCondition').textContent = getConditionName(condition) + (location ? ` • ${location}` : '');
+
+            // Update status icons
+            document.getElementById('titleStatus').textContent = titleValid ? '✓' : '✗';
+            document.getElementById('titleStatus').className = titleValid ? 'preview-status text-ready' : 'preview-status text-pending';
+            
+            document.getElementById('priceStatus').textContent = priceValid ? '✓' : '✗';
+            document.getElementById('priceStatus').className = priceValid ? 'preview-status text-ready' : 'preview-status text-pending';
+            
+            document.getElementById('descStatus').textContent = descValid ? '✓' : '✗';
+            document.getElementById('descStatus').className = descValid ? 'preview-status text-ready' : 'preview-status text-pending';
+
+            // Enable/disable publish button
+            const isValid = titleValid && category && locationValid && priceValid && descValid && terms;
+            document.getElementById('publishBtn').disabled = !isValid;
+
+            return isValid;
+        }
+
+        function getConditionName(condition) {
+            const names = {
+                'new': '🆕 Baru',
+                'excellent': '✨ Sangat Baik',
+                'good': '👍 Baik',
+                'fair': '🔧 Cukup'
+            };
+            return names[condition] || condition;
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                'electronics': '📱 Elektronik',
+                'fashion': '👕 Fashion',
+                'furniture': '🛋️ Perabot',
+                'sports': '⚽ Olahraga',
+                'books': '📚 Buku',
+                'toys': '🎮 Mainan',
+                'other': '📦 Lainnya'
+            };
+            return names[category] || category;
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                ThriftyFinds.showToast('Lengkapi semua field yang diperlukan', 'warning');
+                return;
+            }
+
+            // Get form data
+            const formData = {
+                name: document.getElementById('itemTitle').value.trim(),
+                category: document.getElementById('itemCategory').value,
+                brand: document.getElementById('itemBrand').value.trim(),
+                location: document.getElementById('itemLocation').value.trim(),
+                price: parseInt(document.getElementById('itemPrice').value.replace(/[^\d]/g, '')) || 0,
+                condition: document.getElementById('itemCondition').value,
+                description: document.getElementById('itemDescription').value.trim(),
+                includes: {
+                    box: document.getElementById('includeBox').checked,
+                    accessories: document.getElementById('includeAccessories').checked,
+                    warranty: document.getElementById('includeWarranty').checked
+                },
+                shipping: document.querySelector('input[name="shipping"]:checked').value
+            };
+
+            // Generate random images for demo
+            const imageCount = Math.floor(Math.random() * 4) + 3; // 3-6 images
+            const images = [];
+            const seed = Date.now();
+            for (let i = 0; i < imageCount; i++) {
+                images.push(`https://picsum.photos/seed/${seed + i}/800/600`);
+            }
+
+            // Create listing
+            const listing = {
+                id: Date.now(),
+                ...formData,
+                images: images,
+                status: 'pending',
+                date: Date.now(),
+                views: 0,
+                favorites: 0,
+                rating: 0,
+                isVerified: false,
+                seller: ThriftyFinds.getCurrentUser()?.id || 'demo-user',
+                sellerName: `${ThriftyFinds.getCurrentUser()?.firstName || 'Demo'} ${ThriftyFinds.getCurrentUser()?.lastName || 'User'}`.trim()
+            };
+
+            // Save to localStorage
+            let products = ThriftyFinds.getAllProducts();
+            products.unshift(listing);
+            localStorage.setItem('thriftyfinds_products', JSON.stringify(products));
+
+            // Update user stats
+            const user = ThriftyFinds.getCurrentUser();
+            if (user) {
+                user.totalListings = (user.totalListings || 0) + 1;
+                ThriftyFinds.saveUserData(user);
+            }
+
+            // Show success
+            document.getElementById('successPrice').textContent = ThriftyFinds.formatRupiah(listing.price);
+            const modal = new bootstrap.Modal(document.getElementById('successModal'));
+            modal.show();
+
+            // Reset form
+            document.getElementById('sellForm').reset();
+            document.querySelectorAll('.condition-badge').forEach(b => b.classList.remove('active'));
+            document.querySelector('.condition-badge[data-condition="new"]').classList.add('active');
+            document.getElementById('itemCondition').value = 'new';
+            document.getElementById('charCount').textContent = '0';
+            document.querySelectorAll('.form-control').forEach(el => {
+                el.classList.remove('is-valid', 'is-invalid');
+            });
+            validateForm();
+
+            ThriftyFinds.showToast('Listing berhasil dibuat! 🎉', 'success');
+        }
+
+        function resetForm() {
+            if (confirm('Reset semua field? Data yang sudah diisi akan hilang.')) {
+                document.getElementById('sellForm').reset();
+                document.querySelectorAll('.condition-badge').forEach(b => b.classList.remove('active'));
+                document.querySelector('.condition-badge[data-condition="new"]').classList.add('active');
+                document.getElementById('itemCondition').value = 'new';
+                document.getElementById('charCount').textContent = '0';
+                document.querySelectorAll('.form-control').forEach(el => {
+                    el.classList.remove('is-valid', 'is-invalid');
+                });
+                validateForm();
+                ThriftyFinds.showToast('Form direset', 'info');
+            }
+        }
+
+        function viewMyListings() {
+            window.location.href = 'profile.html';
+            const modal = bootstrap.Modal.getInstance(document.getElementById('successModal'));
+            if (modal) modal.hide();
+        }
+
+        function sellAnother() {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('successModal'));
+            if (modal) modal.hide();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            ThriftyFinds.showToast('Siap untuk listing baru!', 'info');
+        }
+
+        function showTerms(e) {
+            e.preventDefault();
+            const modal = new bootstrap.Modal(document.getElementById('termsModal'));
+            modal.show();
+        }
+
+        function handleLogout() {
+            if (confirm('Yakin ingin keluar?')) {
+                localStorage.removeItem('thriftyfinds_user');
+                ThriftyFinds.showToast('Berhasil keluar', 'success');
+                setTimeout(() => window.location.href = 'index.html', 1000);
+            }
+        }
+
+        function updateNavbarBadges() {
+            const favCount = ThriftyFinds.getFavorites().length;
+            const cartCount = ThriftyFinds.getCart().reduce((sum, item) => sum + item.quantity, 0);
+            
+            document.getElementById('favCount').textContent = favCount;
+            document.getElementById('favCount').style.display = favCount > 0 ? 'flex' : 'none';
+            
+            document.getElementById('cartCount').textContent = cartCount;
+            document.getElementById('cartCount').style.display = cartCount > 0 ? 'flex' : 'none';
+        }
+
+        // Expose global functions
+        window.selectCondition = selectCondition;
+        window.resetForm = resetForm;
+        window.viewMyListings = viewMyListings;
+        window.sellAnother = sellAnother;
+        window.showTerms = showTerms;
+        window.handleLogout = handleLogout;
+    </script>
+</body>
+</html>

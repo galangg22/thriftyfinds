@@ -1,0 +1,55 @@
+<!-- =====================================================
+     NAVBAR COMPONENT
+     ===================================================== -->
+<nav class="navbar navbar-expand-lg navbar-glass sticky-top">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" href="index.html">
+            <span class="brand-text">ThriftyFinds</span>
+        </a>
+        
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html" data-page="home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#categories" data-page="categories">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="sell.html" data-page="sell">Sell</a></li>
+            </ul>
+            
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="search" placeholder="Search products..." id="searchInput" autocomplete="off">
+                </div>
+                
+                <div class="nav-icons">
+                    <a href="favorites.html" class="icon-btn" title="Favorites">
+                        <i class="bi bi-heart"></i>
+                        <span class="notification-badge" id="favoritesCount">0</span>
+                    </a>
+                    <a href="cart.html" class="icon-btn" title="Cart">
+                        <i class="bi bi-bag"></i>
+                        <span class="notification-badge" id="cartCount">0</span>
+                    </a>
+                    
+                    <div class="dropdown">
+                        <a href="#" class="user-avatar" data-bs-toggle="dropdown">
+                            <img src="https://i.pravatar.cc/40?img=12" alt="User">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="profile.html#listings"><i class="bi bi-box"></i> My Listings</a></li>
+                            <li><a class="dropdown-item" href="favorites.html"><i class="bi bi-heart"></i> Favorites</a></li>
+                            <li><a class="dropdown-item" href="cart.html"><i class="bi bi-bag"></i> Cart</a></li>
+                            <li><a class="dropdown-item" href="profile.html#settings"><i class="bi bi-gear"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="signOut(); return false;"><i class="bi bi-box-arrow-right"></i> Sign Out</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
